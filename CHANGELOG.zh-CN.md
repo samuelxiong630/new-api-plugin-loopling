@@ -1,10 +1,16 @@
 ---
 changelogVersion: 1
 plugin: "samuelxiong630_loopling"
-version: "1.0.0"
+version: "1.1.0"
 locale: "zh-CN"
 ---
 # Changelog
+
+## [1.1.0]
+
+### Added
+
+- 新增 MAGI-2.5（`magi-2.5`）：1080p，带声音，4 到 30 秒，支持文生视频，或使用最多 70 个参考素材。开放前请先为它设置价格。
 
 ## [1.0.0]
 

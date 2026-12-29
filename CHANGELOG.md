@@ -1,12 +1,18 @@
 ---
 changelogVersion: 1
 plugin: "samuelxiong630_loopling"
-version: "1.0.0"
+version: "1.1.0"
 locale: "en"
 translations:
   zh-CN: CHANGELOG.zh-CN.md
 ---
 # Changelog
+
+## [1.1.0]
+
+### Added
+
+- MAGI-2.5 (`magi-2.5`): 1080p with sound, 4 to 30 seconds, from text or from up to 70 references. Set a price for it before you offer it.
 
 ## [1.0.0]
 

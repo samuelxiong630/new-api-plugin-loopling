@@ -3,7 +3,7 @@ locale: zh-CN
 ---
 # loopling
 
-通过 loopling API 生成视频，支持文生视频、首尾帧和参考生视频。loopling 是付费 API，下面十四个模型共用一个密钥。
+通过 loopling API 生成视频，支持文生视频、首尾帧和参考生视频。loopling 是付费 API，下面十五个模型共用一个密钥。
 
 ## 渠道设置
 
@@ -29,6 +29,7 @@ locale: zh-CN
 | `seedance-2.5` | 480p、720p、1080p、4k | 4 到 30 | 首帧、尾帧 | 30 / 10 / 10 |
 | `seedance-2.5-flash` | 480p、720p | 4 到 30 | 首帧、尾帧 | 10 / 5 / 5 |
 | `happywan` | 480p、720p、1080p | 2 到 45 | 首帧、尾帧 | 50 / 10 / 10 |
+| `magi-2.5` | 1080p | 4 到 30 | 不支持 | 50 / 10 / 10 |
 | `magi-2` | 1080p | 4 到 30 | 不支持 | 10 / 5 / 5 |
 | `kling-4.5` | 480p、1080p | 3 到 45 | 首帧、尾帧 | 不支持 |
 | `kling-4.0` | 720p、1080p | 4 到 30 | 首帧、尾帧 | 10 / 5 / 0 |
@@ -56,7 +57,7 @@ locale: zh-CN
 | --- | --- |
 | `prompt` | 视频内容。Seedance 系列在带有首帧、参考图片或参考视频时可以不填。 |
 | `seconds`、`duration` 或 `duration_seconds` | 时长，整数秒。不填时为 5 秒。 |
-| `resolution` | 不填时为 720p，`kling-4.5` 和 `magi-2` 为 1080p。 |
+| `resolution` | 不填时为 720p，`kling-4.5`、`magi-2.5` 和 `magi-2` 为 1080p。 |
 | `aspect_ratio` 或 `ratio` | 画面比例，例如 `16:9`、`9:16`。不填时跟随首帧，没有首帧则为 16:9。 |
 | `size`，或 `width` 加 `height` | 同时指定分辨率和比例，例如 `1280x720`。像素值接近模型支持的尺寸时，按那个尺寸生成：`832x480` 就是 16:9 的 480p。 |
 | `first_frame_url`、`last_frame_url` | 视频的首帧和尾帧图片。 |
@@ -72,7 +73,7 @@ locale: zh-CN
 | --- | --- |
 | `fps`、`watermark`、`camera_fixed`、`cfg_scale`、`guidance_scale`、`negative_prompt` | 可以传入，但不会使用。 |
 | `quality` | 值是该模型的分辨率（例如 `1080p`）时按分辨率处理，其他值不会使用。 |
-| `magi-2`、`kling-4.5`、`omni-1.2-flash`、`muse-video-2` 上的 `generate_audio: false` | 这些模型的视频都带声音，仍会生成带声音的视频。 |
+| `magi-2.5`、`magi-2`、`kling-4.5`、`omni-1.2-flash`、`muse-video-2` 上的 `generate_audio: false` | 这些模型的视频都带声音，仍会生成带声音的视频。 |
 | 插件不认识的其他字段，例如 `user`、`style` | 不会使用，也不会发送给 loopling。 |
 
 以下请求会在发送和计费之前以 HTTP 400 拒绝：模型不支持的时长、分辨率、比例或参考素材数量，大于 1 的 `n`，用 `frames` 或 `num_frames` 指定的长度，`draft`、`callback_url`、`webhook_url`，以及放在插件不认识的字段里的图片、视频或音频。
@@ -83,7 +84,7 @@ locale: zh-CN
 | --- | --- |
 | `seconds` | 视频的秒数。在 Seedance 系列、`happywan`、`kling-4.0` 和 `pixverse-v7` 上，还包括参考视频的秒数。 |
 | `resolution` | 视频的分辨率。只有一种分辨率的模型没有这个字段。`happywan` 的取值为 `480P`、`720P`、`1080P`。 |
-| `video_input` | 请求带有参考视频时为 `video`，没有时为 `none`。只有 Seedance 系列、`kling-4.0` 和 `magi-2` 有这个字段。 |
+| `video_input` | 请求带有参考视频时为 `video`，没有时为 `none`。只有 Seedance 系列、`kling-4.0`、`magi-2.5` 和 `magi-2` 有这个字段。 |
 
 网关自带的插件里也有 `happywan` 和 `kling-4.0`。这两个模型请在「模型定价」中切换到 loopling 标签页，单独设置价格。
 
@@ -107,4 +108,4 @@ curl https://gateway.example.com/v1/videos \
 - 网关会把 loopling 返回的错误原样转给用户。loopling 账户余额不足时，错误信息里会写出剩余的金额。
 - 每次下载视频时，网关都会向 loopling 获取文件。在 loopling 删除的视频无法再下载。
 - `GET /v1/video/generations/{task_id}` 会把 loopling 的原始响应返回给网关用户，其中包括该视频在你的 loopling 账户上的费用。`GET /v1/videos/{id}` 不会显示这项费用。
-- 插件发送给 loopling 的内容有：请求的字段和文件、渠道密钥、作为 `Idempotency-Key` 的网关任务 ID，以及 User-Agent `loopling-new-api/1.0.0`。不会发送任何网关用户的信息。
+- 插件发送给 loopling 的内容有：请求的字段和文件、渠道密钥、作为 `Idempotency-Key` 的网关任务 ID，以及 User-Agent `loopling-new-api/1.1.0`。不会发送任何网关用户的信息。

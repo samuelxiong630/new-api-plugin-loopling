@@ -11,11 +11,11 @@ export const meta = {
   apiVersion: 1,
   key: "samuelxiong630_loopling",
   name: "loopling",
-  version: "1.0.0",
+  version: "1.1.0",
   author: { name: "loopling", url: "https://github.com/samuelxiong630" },
   description: {
-    en: "loopling video generation from text, frames or references, on fourteen models",
-    zh: "loopling 视频生成：文生视频、首尾帧、参考生视频，共十四个模型",
+    en: "loopling video generation from text, frames or references, on fifteen models",
+    zh: "loopling 视频生成：文生视频、首尾帧、参考生视频，共十五个模型",
   },
   website: "https://loopling.ai/developers?src=new-api",
   baseUrl: "https://loopling.ai",
@@ -29,6 +29,7 @@ export const meta = {
     "seedance-2.5",
     "seedance-2.5-flash",
     "happywan",
+    "magi-2.5",
     "magi-2",
     "kling-4.5",
     "kling-4.0",
@@ -166,7 +167,7 @@ export const meta = {
       ],
     },
     {
-      models: ["magi-2"],
+      models: ["magi-2.5", "magi-2"],
       schema: {
         seconds: { type: "number", unit: "second", description: { en: "Video generation unit price", zh: "视频生成单价" } },
         video_input: {
@@ -255,7 +256,7 @@ export const meta = {
 
 // The version is the one above, written out: the gateway shows an operator what a plugin can reach only while no line
 // after `meta` names it.
-const USER_AGENT = "loopling-new-api/1.0.0";
+const USER_AGENT = "loopling-new-api/1.1.0";
 const DEFAULT_SECONDS = 5;
 const SIX_SHAPES = ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"];
 
@@ -288,6 +289,10 @@ const MODELS = {
   happywan: {
     resolutions: ["480p", "720p", "1080p"], shapes: SIX_SHAPES, adaptive: "free", seconds: [2, 45], frames: 2,
     references: [50, 10, 10, 70], clipSeconds: 45, promptChars: 25000, shared: true, capitalP: true,
+  },
+  "magi-2.5": {
+    resolutions: ["1080p"], shapes: SIX_SHAPES, seconds: [4, 30], frames: 0, references: [50, 10, 10, 70], clipSeconds: 0,
+    billsClips: true, promptChars: 15000, alwaysSound: true,
   },
   "magi-2": {
     resolutions: ["1080p"], shapes: SIX_SHAPES, seconds: [4, 30], frames: 0, references: [10, 5, 5, 20], clipSeconds: 0,
