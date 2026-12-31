@@ -3,11 +3,11 @@ locale: zh-CN
 ---
 # loopling
 
-通过 loopling API 生成视频，支持文生视频、首尾帧和参考生视频。loopling 是付费 API，下面十五个模型共用一个密钥。
+通过 loopling API 生成视频，支持文生视频、图生视频、首尾帧和参考生视频。loopling 是付费 API，下面十五个模型共用一个密钥。
 
 ## 渠道设置
 
-1. 在 https://loopling.ai/developers?src=new-api 创建 API 密钥，密钥以 `lpl_` 开头。loopling 账户需要先完成一次充值。
+1. 在 https://loopling.ai/developers?src=new-api&lang=zh 创建 API 密钥，密钥以 `lpl_` 开头。loopling 账户需要先完成一次充值，可用银行卡，在中国也可用微信支付。
 2. 在网关的「渠道」页面创建渠道，在插件中选择 loopling，然后填入密钥。渠道类型是任务插件 (61)。
 3. API 地址保持默认的 `https://loopling.ai`。
 4. 选择要开放的模型，并为每个模型设置价格。没有设置价格的模型，网关会拒绝请求。
@@ -103,9 +103,9 @@ curl https://gateway.example.com/v1/videos \
 
 ## 限制
 
-- loopling 对每个账户同时生成的视频数量有上限，见 https://loopling.ai/developers/docs/rate-limits 。超出时返回 HTTP 429。
+- loopling 对每个账户同时生成的视频数量有上限，见 https://loopling.ai/developers/docs/rate-limits?lang=zh 。超出时返回 HTTP 429。
 - 请求里直接携带的图片每张不超过 20 MB，一个请求里的文件合计不超过 40 MB。更大的文件请传地址。
 - 网关会把 loopling 返回的错误原样转给用户。loopling 账户余额不足时，错误信息里会写出剩余的金额。
 - 每次下载视频时，网关都会向 loopling 获取文件。在 loopling 删除的视频无法再下载。
 - `GET /v1/video/generations/{task_id}` 会把 loopling 的原始响应返回给网关用户，其中包括该视频在你的 loopling 账户上的费用。`GET /v1/videos/{id}` 不会显示这项费用。
-- 插件发送给 loopling 的内容有：请求的字段和文件、渠道密钥、作为 `Idempotency-Key` 的网关任务 ID，以及 User-Agent `loopling-new-api/1.1.0`。不会发送任何网关用户的信息。
+- 插件发送给 loopling 的内容有：请求的字段和文件、渠道密钥、作为 `Idempotency-Key` 的网关任务 ID，以及 User-Agent `loopling-new-api/1.1.1`。不会发送任何网关用户的信息。

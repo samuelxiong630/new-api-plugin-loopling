@@ -1,10 +1,16 @@
 ---
 changelogVersion: 1
 plugin: "samuelxiong630_loopling"
-version: "1.1.0"
+version: "1.1.1"
 locale: "zh-CN"
 ---
 # Changelog
+
+## [1.1.1]
+
+### Changed
+
+- 介绍里写明了主要模型和图生视频，中文说明补充了充值方式。插件的用法与 1.1.0 相同。
 
 ## [1.1.0]
 

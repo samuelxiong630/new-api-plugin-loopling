@@ -4,7 +4,7 @@ translations:
 ---
 # loopling
 
-Makes video clips from text, frames or references through the loopling API. loopling is a paid API, and one key is used for all fifteen models below.
+Makes video clips from text, an image, first and last frames or references through the loopling API. loopling is a paid API, and one key is used for all fifteen models below.
 
 ## Channel setup
 
@@ -109,4 +109,4 @@ curl https://gateway.example.com/v1/videos \
 - The gateway passes loopling's own errors on to its customer. When the loopling account has too little credit for a request, that error names the credit it has left.
 - The gateway fetches a finished clip from loopling each time it is downloaded. A clip deleted at loopling can no longer be downloaded.
 - `GET /v1/video/generations/{task_id}` shows the gateway's customer loopling's own answer, with what the clip cost your loopling account. `GET /v1/videos/{id}` does not show that cost.
-- The plugin sends loopling the fields and files of the request, the channel key, the gateway's task id as `Idempotency-Key`, and the User-Agent `loopling-new-api/1.1.0`. It sends nothing about the gateway's users.
+- The plugin sends loopling the fields and files of the request, the channel key, the gateway's task id as `Idempotency-Key`, and the User-Agent `loopling-new-api/1.1.1`. It sends nothing about the gateway's users.

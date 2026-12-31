@@ -11,11 +11,11 @@ export const meta = {
   apiVersion: 1,
   key: "samuelxiong630_loopling",
   name: "loopling",
-  version: "1.1.0",
+  version: "1.1.1",
   author: { name: "loopling", url: "https://github.com/samuelxiong630" },
   description: {
-    en: "loopling video generation from text, frames or references, on fifteen models",
-    zh: "loopling 视频生成：文生视频、首尾帧、参考生视频，共十五个模型",
+    en: "Seedance 2.6, Kling 4.5 and 13 more models: text, image and reference to video",
+    zh: "Seedance 2.6、可灵 Kling 4.5 等十五个视频模型，文生视频、图生视频、参考生视频",
   },
   website: "https://loopling.ai/developers?src=new-api",
   baseUrl: "https://loopling.ai",
@@ -256,7 +256,7 @@ export const meta = {
 
 // The version is the one above, written out: the gateway shows an operator what a plugin can reach only while no line
 // after `meta` names it.
-const USER_AGENT = "loopling-new-api/1.1.0";
+const USER_AGENT = "loopling-new-api/1.1.1";
 const DEFAULT_SECONDS = 5;
 const SIX_SHAPES = ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"];
 

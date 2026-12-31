@@ -1,12 +1,18 @@
 ---
 changelogVersion: 1
 plugin: "samuelxiong630_loopling"
-version: "1.1.0"
+version: "1.1.1"
 locale: "en"
 translations:
   zh-CN: CHANGELOG.zh-CN.md
 ---
 # Changelog
+
+## [1.1.1]
+
+### Changed
+
+- The description names the main models and image to video. The Chinese page says how an account can be topped up. The plugin works as in 1.1.0.
 
 ## [1.1.0]
 
