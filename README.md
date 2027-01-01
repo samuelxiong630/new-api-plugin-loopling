@@ -4,7 +4,7 @@ translations:
 ---
 # loopling
 
-Makes video clips from text, an image, first and last frames or references through the loopling API. loopling is a paid API, and one key is used for all fifteen models below.
+Makes video clips from text, an image, first and last frames or references through the loopling API. loopling is a paid API, and one key is used for all sixteen models below.
 
 ## Channel setup
 
@@ -30,6 +30,7 @@ This version does not work with channels of type New API (60).
 | `seedance-2.5` | 480p, 720p, 1080p, 4k | 4 to 30 | first, last | 30 / 10 / 10 |
 | `seedance-2.5-flash` | 480p, 720p | 4 to 30 | first, last | 10 / 5 / 5 |
 | `happywan` | 480p, 720p, 1080p | 2 to 45 | first, last | 50 / 10 / 10 |
+| `wan-3.0` | 720p, 1080p | 4 to 15 | first, last | 10 / 5 / 5 |
 | `magi-2.5` | 1080p | 4 to 30 | none | 50 / 10 / 10 |
 | `magi-2` | 1080p | 4 to 30 | none | 10 / 5 / 5 |
 | `kling-4.5` | 480p, 1080p | 3 to 45 | first, last | none |
@@ -83,13 +84,13 @@ These are refused with HTTP 400, before anything is sent or billed: a length, a 
 
 | Usage field | What it charges for |
 | --- | --- |
-| `seconds` | The seconds of the clip. On the Seedance models, `happywan`, `kling-4.0` and `pixverse-v7`, also the seconds of its reference clips. |
+| `seconds` | The seconds of the clip. On the Seedance models, `happywan`, `wan-3.0`, `kling-4.0` and `pixverse-v7`, also the seconds of its reference clips. |
 | `resolution` | The resolution of the clip. Models with one resolution do not have this field. On `happywan` it is `480P`, `720P` or `1080P`. |
 | `video_input` | `video` when the request holds a reference clip, `none` when it does not. Only the Seedance models, `kling-4.0`, `magi-2.5` and `magi-2` have this field. |
 
 Plugins that come with the gateway also have `happywan` and `kling-4.0`. In Model Pricing, set the prices of these two on their loopling tab.
 
-The gateway reserves the seconds the request asks for. The length of a reference clip is known once loopling has read it, so the most it can count for is reserved until then: 45 seconds on `happywan`, 15 on the Seedance 2.0 models, 30 on the others. When the clip is done, the gateway charges the seconds and the resolution loopling reports. Reference clips count for at least two thirds of the clip's length on the Seedance models, and for at least all of it on `kling-4.0`.
+The gateway reserves the seconds the request asks for. The length of a reference clip is known once loopling has read it, so the most it can count for is reserved until then: 45 seconds on `happywan`, 15 on `wan-3.0` and the Seedance 2.0 models, 30 on the others. When the clip is done, the gateway charges the seconds and the resolution loopling reports. Reference clips count for at least two thirds of the clip's length on the Seedance models, and for at least all of it on `kling-4.0`.
 
 A clip that fails or is cancelled is refunded in full.
 
@@ -109,4 +110,4 @@ curl https://gateway.example.com/v1/videos \
 - The gateway passes loopling's own errors on to its customer. When the loopling account has too little credit for a request, that error names the credit it has left.
 - The gateway fetches a finished clip from loopling each time it is downloaded. A clip deleted at loopling can no longer be downloaded.
 - `GET /v1/video/generations/{task_id}` shows the gateway's customer loopling's own answer, with what the clip cost your loopling account. `GET /v1/videos/{id}` does not show that cost.
-- The plugin sends loopling the fields and files of the request, the channel key, the gateway's task id as `Idempotency-Key`, and the User-Agent `loopling-new-api/1.1.1`. It sends nothing about the gateway's users.
+- The plugin sends loopling the fields and files of the request, the channel key, the gateway's task id as `Idempotency-Key`, and the User-Agent `loopling-new-api/1.1.2`. It sends nothing about the gateway's users.

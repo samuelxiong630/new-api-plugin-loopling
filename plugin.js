@@ -11,11 +11,11 @@ export const meta = {
   apiVersion: 1,
   key: "samuelxiong630_loopling",
   name: "loopling",
-  version: "1.1.1",
+  version: "1.1.2",
   author: { name: "loopling", url: "https://github.com/samuelxiong630" },
   description: {
-    en: "Seedance 2.6, Kling 4.5 and 13 more models: text, image and reference to video",
-    zh: "Seedance 2.6、可灵 Kling 4.5 等十五个视频模型，文生视频、图生视频、参考生视频",
+    en: "Seedance 2.6, Kling 4.5 and 14 more models: text, image and reference to video",
+    zh: "Seedance 2.6、可灵 Kling 4.5 等十六个视频模型，文生视频、图生视频、参考生视频",
   },
   website: "https://loopling.ai/developers?src=new-api",
   baseUrl: "https://loopling.ai",
@@ -29,6 +29,7 @@ export const meta = {
     "seedance-2.5",
     "seedance-2.5-flash",
     "happywan",
+    "wan-3.0",
     "magi-2.5",
     "magi-2",
     "kling-4.5",
@@ -198,6 +199,21 @@ export const meta = {
       ],
     },
     {
+      models: ["wan-3.0"],
+      schema: {
+        seconds: { type: "number", unit: "second", description: { en: "Video generation unit price", zh: "视频生成单价" } },
+        resolution: {
+          enum: ["720p", "1080p"],
+          description: { en: "Output video resolution", zh: "输出视频分辨率" },
+        },
+      },
+      examples: [
+        { label: "720p · 5s", facts: { seconds: 5, resolution: "720p" } },
+        { label: "720p · 5s + 5s reference video", facts: { seconds: 10, resolution: "720p" } },
+        { label: "1080p · 5s", facts: { seconds: 5, resolution: "1080p" } },
+      ],
+    },
+    {
       models: ["pixverse-v7"],
       schema: {
         seconds: { type: "number", unit: "second", description: { en: "Video generation unit price", zh: "视频生成单价" } },
@@ -256,7 +272,7 @@ export const meta = {
 
 // The version is the one above, written out: the gateway shows an operator what a plugin can reach only while no line
 // after `meta` names it.
-const USER_AGENT = "loopling-new-api/1.1.1";
+const USER_AGENT = "loopling-new-api/1.1.2";
 const DEFAULT_SECONDS = 5;
 const SIX_SHAPES = ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"];
 
@@ -270,33 +286,36 @@ const SIX_SHAPES = ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"];
 //   capitalP    that plugin writes 720P in the price table: written the same way here, one default price fits both
 const MODELS = {
   "seedance-2.6": {
-    resolutions: ["720p", "1080p", "4k"], shapes: SIX_SHAPES, adaptive: "frame", seconds: [4, 30], frames: 2,
+    resolutions: ["720p", "1080p", "4k"], shapes: SIX_SHAPES, adaptive: "free", seconds: [4, 30], frames: 2,
     references: [30, 10, 10, 50], clipSeconds: 30, billsClips: true, promptChars: 15000, promptOptional: true,
   },
   "seedance-2.6-flash": {
-    resolutions: ["480p", "720p", "1080p"], shapes: SIX_SHAPES, adaptive: "frame", seconds: [4, 30], frames: 2,
+    resolutions: ["480p", "720p", "1080p"], shapes: SIX_SHAPES, adaptive: "free", seconds: [4, 30], frames: 2,
     references: [10, 5, 5, 20], clipSeconds: 30, billsClips: true, promptChars: 15000, promptOptional: true,
   },
   "seedance-2.5": {
-    resolutions: ["480p", "720p", "1080p", "4k"], shapes: SIX_SHAPES, adaptive: "free", adaptiveNeedsFrameAt: ["1080p", "4k"],
-    seconds: [4, 30], frames: 2, references: [30, 10, 10, 50], clipSeconds: 30, billsClips: true, promptChars: 15000,
-    promptOptional: true,
+    resolutions: ["480p", "720p", "1080p", "4k"], shapes: SIX_SHAPES, adaptive: "free", seconds: [4, 30], frames: 2,
+    references: [30, 10, 10, 50], clipSeconds: 30, billsClips: true, promptChars: 15000, promptOptional: true,
   },
   "seedance-2.5-flash": {
-    resolutions: ["480p", "720p"], shapes: SIX_SHAPES, adaptive: "frame", seconds: [4, 30], frames: 2,
+    resolutions: ["480p", "720p"], shapes: SIX_SHAPES, adaptive: "free", seconds: [4, 30], frames: 2,
     references: [10, 5, 5, 20], clipSeconds: 30, billsClips: true, promptChars: 15000, promptOptional: true,
   },
   happywan: {
     resolutions: ["480p", "720p", "1080p"], shapes: SIX_SHAPES, adaptive: "free", seconds: [2, 45], frames: 2,
-    references: [50, 10, 10, 70], clipSeconds: 45, promptChars: 25000, shared: true, capitalP: true,
+    references: [50, 10, 10, 70], clipSeconds: 45, promptChars: 25000, soundNeedsPicture: true, shared: true, capitalP: true,
+  },
+  "wan-3.0": {
+    resolutions: ["720p", "1080p"], shapes: ["16:9", "4:3", "1:1", "3:4", "9:16"], adaptive: "frame", seconds: [4, 15], frames: 2,
+    references: [10, 5, 5, 20], clipSeconds: 15, promptChars: 20000, soundNeedsPicture: true,
   },
   "magi-2.5": {
     resolutions: ["1080p"], shapes: SIX_SHAPES, seconds: [4, 30], frames: 0, references: [50, 10, 10, 70], clipSeconds: 0,
-    billsClips: true, promptChars: 15000, alwaysSound: true,
+    billsClips: true, promptChars: 15000, soundNeedsPicture: true, alwaysSound: true,
   },
   "magi-2": {
     resolutions: ["1080p"], shapes: SIX_SHAPES, seconds: [4, 30], frames: 0, references: [10, 5, 5, 20], clipSeconds: 0,
-    billsClips: true, promptChars: 15000, alwaysSound: true,
+    billsClips: true, promptChars: 15000, soundNeedsPicture: true, alwaysSound: true,
   },
   "kling-4.5": {
     resolutions: ["480p", "1080p"], shapes: SIX_SHAPES, seconds: [3, 45], frames: 2, references: [0, 0, 0, 0],
@@ -325,9 +344,9 @@ const MODELS = {
     soundNeedsPicture: true,
   },
   "seedance-2.0": {
-    resolutions: ["480p", "720p", "1080p", "4k"], shapes: SIX_SHAPES, adaptive: "free", adaptiveNeedsFrameAt: ["4k"],
-    clipsSetNoShape: true, seconds: [4, 15], frames: 2, references: [9, 3, 3, 12], clipSeconds: 15, billsClips: true,
-    promptChars: 15000, promptOptional: true, soundNeedsPicture: true,
+    resolutions: ["480p", "720p", "1080p", "4k"], shapes: SIX_SHAPES, adaptive: "free", clipsSetNoShape: true,
+    seconds: [4, 15], frames: 2, references: [9, 3, 3, 12], clipSeconds: 15, billsClips: true, promptChars: 15000,
+    promptOptional: true, soundNeedsPicture: true,
   },
   "seedance-2.0-fast": {
     resolutions: ["480p", "720p"], shapes: SIX_SHAPES, adaptive: "free", clipsSetNoShape: true, seconds: [4, 15], frames: 2,
@@ -681,7 +700,7 @@ function resolutionOf(fields, id, model, size) {
   return resolution;
 }
 
-function shapeOf(fields, id, model, size, resolution, media) {
+function shapeOf(fields, id, model, size, media) {
   const shape = agreed(oneOf({ aspect_ratio: lowered(fields.aspect_ratio), ratio: lowered(fields.ratio) }, ["aspect_ratio", "ratio"]), size, "shape");
   // Left out, the clip is 16:9, or takes the shape of its first frame.
   if (!shape) return undefined;
@@ -691,8 +710,8 @@ function shapeOf(fields, id, model, size, resolution, media) {
   }
   if (!model.adaptive) throw new Error(id + " has no adaptive shape: send aspect_ratio " + orList(model.shapes));
   if (media.first) return shape;
-  if (model.adaptive === "frame" || (model.adaptiveNeedsFrameAt || []).includes(resolution)) {
-    throw new Error(id + " at " + resolution + " takes aspect_ratio adaptive only with a first frame: send " + orList(model.shapes));
+  if (model.adaptive === "frame") {
+    throw new Error(id + " takes aspect_ratio adaptive only with a first frame: send " + orList(model.shapes));
   }
   if (model.clipsSetNoShape && media.videos.length && !media.images.length) {
     throw new Error(id + " takes no shape from a reference clip alone: send aspect_ratio " + orList(model.shapes));
@@ -727,7 +746,7 @@ function clipOf(ctx, request, files) {
   const media = mediaOf(fields, id, model, files || []);
   const size = sizeOf(fields, id, model);
   const resolution = resolutionOf(fields, id, model, size);
-  const shape = shapeOf(fields, id, model, size, resolution, media);
+  const shape = shapeOf(fields, id, model, size, media);
   const sound = flag(fields, "generate_audio");
 
   const clip = { model: id, duration: secondsOf(fields, id, model, media.last), resolution: resolution };

@@ -3,7 +3,7 @@ locale: zh-CN
 ---
 # loopling
 
-通过 loopling API 生成视频，支持文生视频、图生视频、首尾帧和参考生视频。loopling 是付费 API，下面十五个模型共用一个密钥。
+通过 loopling API 生成视频，支持文生视频、图生视频、首尾帧和参考生视频。loopling 是付费 API，下面十六个模型共用一个密钥。
 
 ## 渠道设置
 
@@ -29,6 +29,7 @@ locale: zh-CN
 | `seedance-2.5` | 480p、720p、1080p、4k | 4 到 30 | 首帧、尾帧 | 30 / 10 / 10 |
 | `seedance-2.5-flash` | 480p、720p | 4 到 30 | 首帧、尾帧 | 10 / 5 / 5 |
 | `happywan` | 480p、720p、1080p | 2 到 45 | 首帧、尾帧 | 50 / 10 / 10 |
+| `wan-3.0` | 720p、1080p | 4 到 15 | 首帧、尾帧 | 10 / 5 / 5 |
 | `magi-2.5` | 1080p | 4 到 30 | 不支持 | 50 / 10 / 10 |
 | `magi-2` | 1080p | 4 到 30 | 不支持 | 10 / 5 / 5 |
 | `kling-4.5` | 480p、1080p | 3 到 45 | 首帧、尾帧 | 不支持 |
@@ -82,13 +83,13 @@ locale: zh-CN
 
 | 用量字段 | 计费内容 |
 | --- | --- |
-| `seconds` | 视频的秒数。在 Seedance 系列、`happywan`、`kling-4.0` 和 `pixverse-v7` 上，还包括参考视频的秒数。 |
+| `seconds` | 视频的秒数。在 Seedance 系列、`happywan`、`wan-3.0`、`kling-4.0` 和 `pixverse-v7` 上，还包括参考视频的秒数。 |
 | `resolution` | 视频的分辨率。只有一种分辨率的模型没有这个字段。`happywan` 的取值为 `480P`、`720P`、`1080P`。 |
 | `video_input` | 请求带有参考视频时为 `video`，没有时为 `none`。只有 Seedance 系列、`kling-4.0`、`magi-2.5` 和 `magi-2` 有这个字段。 |
 
 网关自带的插件里也有 `happywan` 和 `kling-4.0`。这两个模型请在「模型定价」中切换到 loopling 标签页，单独设置价格。
 
-网关先按请求的秒数预扣。参考视频的长度要等 loopling 读取后才知道，所以会先按可能计入的最大值预扣：`happywan` 为 45 秒，Seedance 2.0 系列为 15 秒，其他模型为 30 秒。视频完成后，网关按 loopling 返回的秒数和分辨率结算。参考视频在 Seedance 系列上至少按视频时长的三分之二计入，在 `kling-4.0` 上至少按视频时长计入。
+网关先按请求的秒数预扣。参考视频的长度要等 loopling 读取后才知道，所以会先按可能计入的最大值预扣：`happywan` 为 45 秒，`wan-3.0` 和 Seedance 2.0 系列为 15 秒，其他模型为 30 秒。视频完成后，网关按 loopling 返回的秒数和分辨率结算。参考视频在 Seedance 系列上至少按视频时长的三分之二计入，在 `kling-4.0` 上至少按视频时长计入。
 
 失败或被取消的视频全额退款。
 
@@ -108,4 +109,4 @@ curl https://gateway.example.com/v1/videos \
 - 网关会把 loopling 返回的错误原样转给用户。loopling 账户余额不足时，错误信息里会写出剩余的金额。
 - 每次下载视频时，网关都会向 loopling 获取文件。在 loopling 删除的视频无法再下载。
 - `GET /v1/video/generations/{task_id}` 会把 loopling 的原始响应返回给网关用户，其中包括该视频在你的 loopling 账户上的费用。`GET /v1/videos/{id}` 不会显示这项费用。
-- 插件发送给 loopling 的内容有：请求的字段和文件、渠道密钥、作为 `Idempotency-Key` 的网关任务 ID，以及 User-Agent `loopling-new-api/1.1.1`。不会发送任何网关用户的信息。
+- 插件发送给 loopling 的内容有：请求的字段和文件、渠道密钥、作为 `Idempotency-Key` 的网关任务 ID，以及 User-Agent `loopling-new-api/1.1.2`。不会发送任何网关用户的信息。
